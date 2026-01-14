@@ -5,6 +5,8 @@ import androidx.compose.ui.window.ComposeUIViewController
 import com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration
 import com.russhwolf.settings.NSUserDefaultsSettings
 import com.russhwolf.settings.ObservableSettings
+import io.kotzilla.sdk.analytics.koin.analytics
+import io.kotzilla.sdk.config.Environment
 import org.jetbrains.kotlinconf.utils.Logger
 import org.koin.dsl.module
 import platform.Foundation.NSLog
@@ -33,7 +35,18 @@ fun initApp() = initApp(
         enableBackOnMainScreens = false,
         rippleEnabled = false,
         hideKeyboardOnDrag = true,
-    )
+    ),
+    koinConfig = {
+        analytics {
+            setApiKey("ktz-sdk-73DnYPeCNmPXpFqsZdX9DRDWR-chNiOIxNteezJQl0k")
+            setVersion("1.0-2.0.0")
+            setEnvironment(Environment.Prod)
+            onConfig {
+                useDebugLogs = true
+                refreshRate = 30_000L
+            }
+        }
+    }
 )
 
 class IOSLogger : Logger {
