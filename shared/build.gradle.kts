@@ -18,6 +18,7 @@ plugins {
 kotzilla {
     composeInstrumentation = true
     versionName = "1.0-${libs.versions.kotzilla.get()}"
+    keyGeneration = io.kotzilla.gradle.ext.KotzillaKeyGeneration.COMPOSE
 }
 
 kotlin {
