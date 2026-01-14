@@ -5,7 +5,6 @@ import com.mmk.kmpnotifier.notification.NotifierManager.Listener
 import com.mmk.kmpnotifier.notification.PayloadData
 import com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration
 import io.kotzilla.sdk.analytics.koin.analytics
-import io.kotzilla.sdk.analytics.koin.analyticsLogger
 import io.kotzilla.sdk.config.Environment
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +30,7 @@ import org.jetbrains.kotlinconf.utils.NoopProdLogger
 import org.jetbrains.kotlinconf.utils.TaggedLogger
 import org.jetbrains.kotlinconf.utils.tagged
 import org.koin.core.Koin
+import org.koin.core.KoinApplication
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.singleOf
@@ -41,9 +41,10 @@ fun initApp(
     platformLogger: Logger,
     platformModule: Module,
     flags: Flags = Flags(),
+    koinConfig: (KoinApplication.() -> Unit)? = null,
 ) {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val koin = initKoin(appScope, platformModule, flags)
+    val koin = initKoin(appScope, platformModule, flags, koinConfig)
     initLogging(
         appScope = appScope,
         platformLogger = platformLogger,
@@ -60,15 +61,10 @@ private fun initKoin(
     appScope: CoroutineScope,
     platformModule: Module,
     platformFlags: Flags,
+    koinConfig: (KoinApplication.() -> Unit)?,
 ): Koin {
     return startKoin {
-        analytics {
-            setEnvironment(Environment.Prod)
-            onConfig {
-                useDebugLogs = false
-                refreshRate = 30_000L
-            }
-        }
+        koinConfig?.invoke(this)
         
         val appModule = module {
             single { BufferedDelegatingLogger(get()) }
