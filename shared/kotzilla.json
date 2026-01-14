@@ -1,0 +1,11 @@
+{
+  "sdkVersion": "2.0.0",
+  "keys": [
+    {
+      "appId": "019afcd6-a7a4-79dc-916e-96c7a83c4b79",
+      "applicationPackageName": "org.jetbrains.kotlinconf",
+      "keyId": "019bbda0-b671-74dc-8dd2-fe7aa90ee4b7",
+      "apiKey": "ktz-sdk-73DnYPeCNmPXpFqsZdX9DRDWR-chNiOIxNteezJQl0k"
+    }
+  ]
+}
