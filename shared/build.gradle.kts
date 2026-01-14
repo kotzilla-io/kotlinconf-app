@@ -12,6 +12,12 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.kotzilla)
+}
+
+kotzilla {
+    composeInstrumentation = true
+    versionName = "1.0-${libs.versions.kotzilla.get()}"
 }
 
 kotlin {
@@ -74,6 +80,8 @@ kotlin {
             api(libs.compose.components.resources)
 
             api(libs.koin.compose.viewmodel.navigation)
+            
+            implementation(libs.kotzilla.sdk.compose)
 
             api(libs.ktor.client.logging)
             api(libs.ktor.serialization.kotlinx.json)
