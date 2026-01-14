@@ -6,6 +6,8 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration
 import com.russhwolf.settings.ObservableSettings
+import io.kotzilla.sdk.analytics.koin.analytics
+import io.kotzilla.sdk.config.Environment
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.kotlinconf.generated.resources.Res
 import org.jetbrains.kotlinconf.generated.resources.app_name
@@ -31,7 +33,22 @@ class JvmLogger : Logger {
 }
 
 fun main() {
-    initApp(JvmLogger(), platformModule, Flags(supportsNotifications = false))
+    initApp(
+        platformLogger = JvmLogger(),
+        platformModule = platformModule,
+        flags = Flags(supportsNotifications = false),
+        koinConfig = {
+            analytics {
+                setApiKey("ktz-sdk-73DnYPeCNmPXpFqsZdX9DRDWR-chNiOIxNteezJQl0k")
+                setVersion("1.0-2.0.0")
+                setEnvironment(Environment.Prod)
+                onConfig {
+                    useDebugLogs = true
+                    refreshRate = 30_000L
+                }
+            }
+        }
+    )
 
     System.setProperty("apple.awt.application.appearance", "system")
 

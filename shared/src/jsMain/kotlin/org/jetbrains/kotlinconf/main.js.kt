@@ -27,6 +27,8 @@ fun main() {
         ),
         koinConfig = {
             analytics {
+                setApiKey("ktz-sdk-73DnYPeCNmPXpFqsZdX9DRDWR-chNiOIxNteezJQl0k")
+                setVersion("1.0-2.0.0")
                 setEnvironment(Environment.Prod)
                 onConfig {
                     useDebugLogs = true
