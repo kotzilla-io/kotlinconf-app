@@ -4,6 +4,9 @@ import com.mmk.kmpnotifier.notification.NotifierManager
 import com.mmk.kmpnotifier.notification.NotifierManager.Listener
 import com.mmk.kmpnotifier.notification.PayloadData
 import com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration
+import io.kotzilla.sdk.analytics.koin.analytics
+import io.kotzilla.sdk.analytics.koin.analyticsLogger
+import io.kotzilla.sdk.config.Environment
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -59,6 +62,14 @@ private fun initKoin(
     platformFlags: Flags,
 ): Koin {
     return startKoin {
+        analytics {
+            setEnvironment(Environment.Prod)
+            onConfig {
+                useDebugLogs = false
+                refreshRate = 30_000L
+            }
+        }
+        
         val appModule = module {
             single { BufferedDelegatingLogger(get()) }
             single<Logger> { get<BufferedDelegatingLogger>() }
