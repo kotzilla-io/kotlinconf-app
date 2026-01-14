@@ -2,6 +2,8 @@ package org.jetbrains.kotlinconf
 
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.window.ComposeViewport
+import io.kotzilla.sdk.analytics.koin.analytics
+import io.kotzilla.sdk.config.Environment
 import kotlinx.browser.window
 import org.jetbrains.kotlinconf.ui.initCoil
 import org.jetbrains.kotlinconf.utils.Logger
@@ -22,6 +24,15 @@ fun main() {
         flags = Flags(
             supportsNotifications = supportsNotifications
         ),
+        koinConfig = {
+            analytics {
+                setEnvironment(Environment.Prod)
+                onConfig {
+                    useDebugLogs = true
+                    refreshRate = 30_000L
+                }
+            }
+        }
     )
 
     ComposeViewport("ComposeApp") {
