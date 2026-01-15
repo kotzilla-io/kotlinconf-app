@@ -16,9 +16,7 @@ plugins {
 }
 
 kotzilla {
-    composeInstrumentation = true
-    versionName = "1.0-${libs.versions.kotzilla.get()}"
-    keyGeneration = io.kotzilla.gradle.ext.KotzillaKeyGeneration.COMPOSE
+    // All defaults: composeInstrumentation=true, keyGeneration auto-detected, versionName from kotzilla.key, autoInjectXcodeScript=true
 }
 
 kotlin {
