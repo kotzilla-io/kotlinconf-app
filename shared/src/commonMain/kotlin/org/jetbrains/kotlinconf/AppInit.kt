@@ -68,6 +68,9 @@ private fun initKoin(
     initKotzillaConfig()
     
     return startKoin {
+        // Platform-specific config MUST run first (e.g., androidContext() required before analytics())
+        koinConfig?.invoke(this)
+        
         // Kotzilla SDK: Unified analytics configuration for ALL platforms
         // API key and version are auto-loaded from generated KotzillaGeneratedConfig
         analytics {
@@ -77,8 +80,6 @@ private fun initKoin(
                 refreshRate = 30_000L
             }
         }
-        
-        koinConfig?.invoke(this)
         
         val appModule = module {
             single { BufferedDelegatingLogger(get()) }
