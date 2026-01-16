@@ -6,6 +6,7 @@ import com.mmk.kmpnotifier.notification.PayloadData
 import com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration
 import io.kotzilla.sdk.analytics.koin.analytics
 import io.kotzilla.sdk.config.Environment
+import io.kotzilla.generated.initKotzillaConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -63,7 +64,20 @@ private fun initKoin(
     platformFlags: Flags,
     koinConfig: (KoinApplication.() -> Unit)?,
 ): Koin {
+    // Ensure Kotzilla config is initialized (required for iOS/Native, no-op for other platforms)
+    initKotzillaConfig()
+    
     return startKoin {
+        // Kotzilla SDK: Unified analytics configuration for ALL platforms
+        // API key and version are auto-loaded from generated KotzillaGeneratedConfig
+        analytics {
+            setEnvironment(Environment.Prod)
+            onConfig {
+                useDebugLogs = true  // Enable for testing - set to false for production
+                refreshRate = 30_000L
+            }
+        }
+        
         koinConfig?.invoke(this)
         
         val appModule = module {

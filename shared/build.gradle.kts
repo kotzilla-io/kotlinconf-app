@@ -2,7 +2,10 @@
 
 import com.mikepenz.aboutlibraries.plugin.DuplicateMode
 import com.mikepenz.aboutlibraries.plugin.DuplicateRule
+import java.net.URL
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
+import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 
 plugins {
     alias(libs.plugins.aboutLibraries)
@@ -55,14 +58,52 @@ kotlin {
         }
     }
 
+    val firebaseMessagingVersion = "11.9.0"
+    val firebaseMessagingZipUrl = "https://dl.google.com/dl/firebase/ios/carthage/$firebaseMessagingVersion/FirebaseMessaging-379bf3738f94ef44.zip"
+    val firebaseMessagingZip = layout.buildDirectory.file("firebase/FirebaseMessaging-$firebaseMessagingVersion.zip")
+    val firebaseMessagingExtractDir = layout.buildDirectory.dir("firebase")
+    val firebaseMessagingXcframeworkDir = firebaseMessagingExtractDir.map { it.dir("FirebaseMessaging.xcframework") }
+
+    val downloadFirebaseMessaging by tasks.registering {
+        inputs.property("url", firebaseMessagingZipUrl)
+        outputs.file(firebaseMessagingZip)
+        doLast {
+            firebaseMessagingZip.get().asFile.parentFile.mkdirs()
+            URL(firebaseMessagingZipUrl).openStream().use { input ->
+                firebaseMessagingZip.get().asFile.outputStream().use { output ->
+                    input.copyTo(output)
+                }
+            }
+        }
+    }
+
+    val unzipFirebaseMessaging by tasks.registering(Copy::class) {
+        dependsOn(downloadFirebaseMessaging)
+        from(zipTree(firebaseMessagingZip))
+        into(firebaseMessagingExtractDir)
+    }
+
     listOf(
         iosX64(),
         iosArm64(),
         iosSimulatorArm64()
-    ).forEach {
-        it.binaries.framework {
+    ).forEach { target ->
+        target.binaries.framework {
             baseName = "shared"
             isStatic = true
+        }
+        target.binaries.getTest(NativeBuildType.DEBUG).linkerOpts.addAll(
+            listOf(
+                "-framework",
+                "FirebaseMessaging",
+                "-F${firebaseMessagingXcframeworkDir.get().dir("ios-arm64_x86_64-simulator").asFile.absolutePath}"
+            )
+        )
+    }
+
+    tasks.withType<KotlinNativeLink>().configureEach {
+        if (name.contains("Ios", ignoreCase = true)) {
+            dependsOn(unzipFirebaseMessaging)
         }
     }
 
@@ -79,8 +120,8 @@ kotlin {
             api(libs.compose.components.resources)
 
             api(libs.koin.compose.viewmodel.navigation)
-            
-            implementation(libs.kotzilla.sdk.compose)
+            // NOTE: kotzilla-sdk-compose dependency is AUTO-ADDED by the Kotzilla Gradle plugin
+            // when Compose is detected. No explicit dependency declaration needed!
 
             api(libs.ktor.client.logging)
             api(libs.ktor.serialization.kotlinx.json)
