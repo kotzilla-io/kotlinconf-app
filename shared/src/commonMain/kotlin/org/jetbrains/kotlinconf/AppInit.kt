@@ -74,7 +74,7 @@ private fun initKoin(
         // Kotzilla SDK: Unified analytics configuration for ALL platforms
         // API key and version are auto-loaded from generated KotzillaGeneratedConfig
         analytics {
-            setEnvironment(Environment.Prod)
+            setEnvironment(Environment.Staging)
             onConfig {
                 useDebugLogs = true  // Enable for testing - set to false for production
                 refreshRate = 30_000L
