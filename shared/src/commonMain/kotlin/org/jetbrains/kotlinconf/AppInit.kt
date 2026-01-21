@@ -4,9 +4,8 @@ import com.mmk.kmpnotifier.notification.NotifierManager
 import com.mmk.kmpnotifier.notification.NotifierManager.Listener
 import com.mmk.kmpnotifier.notification.PayloadData
 import com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration
-import io.kotzilla.sdk.analytics.koin.analytics
+import io.kotzilla.generated.kotzillaAnalytics
 import io.kotzilla.sdk.config.Environment
-import io.kotzilla.generated.initKotzillaConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -64,16 +63,14 @@ private fun initKoin(
     platformFlags: Flags,
     koinConfig: (KoinApplication.() -> Unit)?,
 ): Koin {
-    // Ensure Kotzilla config is initialized (required for iOS/Native, no-op for other platforms)
-    initKotzillaConfig()
-    
     return startKoin {
         // Platform-specific config MUST run first (e.g., androidContext() required before analytics())
         koinConfig?.invoke(this)
-        
-        // Kotzilla SDK: Unified analytics configuration for ALL platforms
-        // API key and version are auto-loaded from generated KotzillaGeneratedConfig
-        analytics {
+
+        // Kotzilla SDK: Single-call initialization with unified analytics configuration
+        // initKotzillaConfig() is called internally - handles iOS/Native + all other platforms
+        // API key and version are auto-applied from generated KotzillaGeneratedConfig
+        kotzillaAnalytics {
             setEnvironment(Environment.Staging)
             onConfig {
                 useDebugLogs = true  // Enable for testing - set to false for production
