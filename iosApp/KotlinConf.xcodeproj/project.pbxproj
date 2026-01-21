@@ -117,7 +117,7 @@
 				7555FF78242A565900829871 /* Frameworks */,
 				7555FF79242A565900829871 /* Resources */,
 				9AF68053295B120B0081B0AA /* Embed Frameworks */,
-			);
+				6F5E8EC41C554E2B9237835F /* Kotzilla Dsym */,);
 			buildRules = (
 			);
 			dependencies = (
@@ -196,6 +196,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "cd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+		6F5E8EC41C554E2B9237835F /* Kotzilla Dsym */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Kotzilla Dsym";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nif [ -z \"$SRCROOT\" ]; then\n    echo \"Error: SRCROOT not set\"\n    exit 1\nfi\nif [ -z \"$DWARF_DSYM_FOLDER_PATH\" ]; then\n    echo \"Info: No dSYM generated (Debug build?). Skipping upload.\"\n    exit 0\nfi\nif [ ! -d \"$DWARF_DSYM_FOLDER_PATH\" ]; then\n    echo \"Error: DWARF_DSYM_FOLDER_PATH does not exist: $DWARF_DSYM_FOLDER_PATH\"\n    exit 1\nfi\ncd \"$SRCROOT/..\" || { echo \"Error: Failed to cd to project root\"; exit 1; }\nif [ ! -f ./gradlew ]; then\n    echo \"Error: gradlew not found\"\n    exit 1\nfi\nif [ ! -x ./gradlew ]; then\n    echo \"Error: gradlew not executable. Run: chmod +x gradlew\"\n    exit 1\nfi\necho \"Uploading dSYM from: $DWARF_DSYM_FOLDER_PATH\"\n./gradlew ':shared:uploadDsymFile' --dsymPath=\"$DWARF_DSYM_FOLDER_PATH\" || { echo \"Error: dSYM upload failed\"; exit 1; }\necho \"dSYM upload successful\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
