@@ -54,6 +54,8 @@ fun AboutAppScreen(
         title = stringResource(Res.string.about_app_title),
         onBack = onBack,
     ) {
+        if (true) throw RuntimeException("Sudden error occurred in AboutAppScreen")
+
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(Res.string.about_app_description),
