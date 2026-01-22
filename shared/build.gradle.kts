@@ -18,7 +18,8 @@ plugins {
 }
 
 kotzilla {
-    // All defaults: composeInstrumentation=true, keyGeneration auto-detected, versionName from kotzilla.key, autoInjectXcodeScript=true
+    // All defaults: composeInstrumentation=true, keyGeneration auto-detected, autoInjectXcodeScript=true
+    versionName = "39.0.5"
     displayLogs = true // For testing only
 }
 
