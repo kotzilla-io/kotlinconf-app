@@ -9,7 +9,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.jetbrains.kotlinconf.ConferenceService
 import org.jetbrains.kotlinconf.NotificationSettings
+import org.koin.core.annotation.KoinViewModel
 
+@KoinViewModel
 class StartNotificationsViewModel(
     private val service: ConferenceService,
 ) : ViewModel() {

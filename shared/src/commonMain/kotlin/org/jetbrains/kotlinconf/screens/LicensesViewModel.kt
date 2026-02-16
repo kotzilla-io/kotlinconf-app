@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import org.jetbrains.kotlinconf.generated.resources.Res
 import org.jetbrains.kotlinconf.utils.performSearch
+import org.koin.core.annotation.KoinViewModel
 
 data class LibraryWithHighlights(
     val library: Library,
@@ -22,6 +23,7 @@ data class LibraryWithHighlights(
     val licenseHighlights: List<IntRange> = emptyList(),
 )
 
+@KoinViewModel
 class LicensesViewModel : ViewModel() {
     private var searchText = MutableStateFlow("")
     private val libraries = flow {

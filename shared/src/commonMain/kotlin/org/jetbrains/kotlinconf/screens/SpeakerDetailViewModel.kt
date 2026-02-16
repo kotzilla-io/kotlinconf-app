@@ -11,7 +11,9 @@ import org.jetbrains.kotlinconf.SessionCardView
 import org.jetbrains.kotlinconf.SessionId
 import org.jetbrains.kotlinconf.Speaker
 import org.jetbrains.kotlinconf.SpeakerId
+import org.koin.core.annotation.KoinViewModel
 
+@KoinViewModel
 class SpeakerDetailViewModel(
     private val service: ConferenceService,
     speakerId: SpeakerId,

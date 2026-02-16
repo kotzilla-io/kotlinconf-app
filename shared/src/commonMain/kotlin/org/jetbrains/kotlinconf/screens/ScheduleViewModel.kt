@@ -28,6 +28,7 @@ import org.jetbrains.kotlinconf.ui.components.FilterItem
 import org.jetbrains.kotlinconf.ui.components.FilterItemType
 import org.jetbrains.kotlinconf.utils.containsDiacritics
 import org.jetbrains.kotlinconf.utils.removeDiacritics
+import org.koin.core.annotation.KoinViewModel
 
 sealed interface ScheduleListItem
 
@@ -73,6 +74,7 @@ sealed class ScheduleUiState {
     ) : ScheduleUiState()
 }
 
+@KoinViewModel
 class ScheduleViewModel(
     private val service: ConferenceService,
     private val timeProvider: TimeProvider,

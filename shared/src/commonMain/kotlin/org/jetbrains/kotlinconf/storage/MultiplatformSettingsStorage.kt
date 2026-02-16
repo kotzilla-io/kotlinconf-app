@@ -17,8 +17,10 @@ import org.jetbrains.kotlinconf.Theme
 import org.jetbrains.kotlinconf.VoteInfo
 import org.jetbrains.kotlinconf.utils.Logger
 import org.jetbrains.kotlinconf.utils.tagged
+import org.koin.core.annotation.Singleton
 
 @OptIn(ExperimentalSettingsApi::class)
+@Singleton
 class MultiplatformSettingsStorage(
     private val settings: ObservableSettings,
     logger: Logger,

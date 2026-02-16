@@ -11,6 +11,7 @@ plugins {
     alias(libs.plugins.kotlinParcelize)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.koin)
     alias(libs.plugins.kotlinSerialization)
 }
 
@@ -72,7 +73,7 @@ kotlin {
             api(libs.compose.foundation)
             api(libs.compose.animation)
             api(libs.compose.components.resources)
-
+            api(libs.koin.annotations)
             api(libs.koin.compose.viewmodel.navigation)
 
             api(libs.ktor.client.logging)
@@ -175,4 +176,9 @@ aboutLibraries {
     library.duplicationMode = DuplicateMode.MERGE
     library.duplicationRule = DuplicateRule.SIMPLE
     export.outputFile = File("src/commonMain/composeResources/files")
+}
+
+koinCompiler {
+    debugLogs = true
+    userLogs = true
 }

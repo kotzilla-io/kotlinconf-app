@@ -18,10 +18,12 @@ import org.jetbrains.kotlinconf.Speaker
 import org.jetbrains.kotlinconf.backend.model.CategoryItemData
 import org.jetbrains.kotlinconf.backend.model.SessionizeData
 import org.jetbrains.kotlinconf.backend.utils.ConferenceConfig
+import org.koin.core.annotation.Singleton
 import org.slf4j.LoggerFactory
 import java.util.concurrent.TimeUnit
 import kotlin.time.ExperimentalTime
 
+@Singleton
 class SessionizeService(
     private val client: HttpClient,
     scope: CoroutineScope,

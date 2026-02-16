@@ -9,7 +9,9 @@ import kotlinx.coroutines.launch
 import org.jetbrains.kotlinconf.ConferenceService
 import org.jetbrains.kotlinconf.NotificationSettings
 import org.jetbrains.kotlinconf.Theme
+import org.koin.core.annotation.KoinViewModel
 
+@KoinViewModel
 class SettingsViewModel(
     private val service: ConferenceService,
 ) : ViewModel() {

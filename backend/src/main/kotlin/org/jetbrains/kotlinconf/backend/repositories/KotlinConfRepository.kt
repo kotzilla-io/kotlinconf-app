@@ -22,8 +22,10 @@ import org.jetbrains.kotlinconf.VoteInfo
 import org.jetbrains.kotlinconf.backend.schema.Feedback
 import org.jetbrains.kotlinconf.backend.schema.Users
 import org.jetbrains.kotlinconf.backend.schema.Votes
+import org.koin.core.annotation.Singleton
 import org.slf4j.LoggerFactory
 
+@Singleton
 internal class KotlinConfRepository(config: ApplicationConfig) {
     private val log = LoggerFactory.getLogger("KotlinConfRepository")
 

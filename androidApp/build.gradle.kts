@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.androidApplication)
+    alias(libs.plugins.koin)
     alias(libs.plugins.googleServices)
 }
 
@@ -64,4 +65,9 @@ android {
 
 dependencies {
     debugImplementation(libs.compose.ui.tooling)
+}
+
+koinCompiler {
+    debugLogs = true
+    userLogs = true
 }

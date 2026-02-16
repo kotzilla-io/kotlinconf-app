@@ -7,7 +7,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.jetbrains.kotlinconf.storage.ApplicationStorage
+import org.koin.core.annotation.Singleton
 
+@Singleton
 class FlagsManager(
     private val platformFlags: Flags,
     private val storage: ApplicationStorage,

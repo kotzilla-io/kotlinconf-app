@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.kotlinconf.ConferenceService
 import org.jetbrains.kotlinconf.Speaker
 import org.jetbrains.kotlinconf.utils.performSearch
+import org.koin.core.annotation.KoinViewModel
 
 data class SpeakerWithHighlights(
     val speaker: Speaker,
@@ -26,6 +27,7 @@ sealed class SpeakersUiState {
     data class Content(val speakers: List<SpeakerWithHighlights>) : SpeakersUiState()
 }
 
+@KoinViewModel
 class SpeakersViewModel(
     private val service: ConferenceService,
 ) : ViewModel() {

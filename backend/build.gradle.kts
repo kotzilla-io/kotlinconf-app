@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlinJvm)
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.ktor)
+    alias(libs.plugins.koin)
 }
 
 application {
@@ -50,6 +51,7 @@ dependencies {
 
     implementation(libs.koin.ktor)
     implementation(libs.koin.core)
+    implementation(libs.koin.annotations)
     implementation(libs.koin.slf4j)
 
     implementation(libs.hikaricp)

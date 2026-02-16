@@ -11,30 +11,31 @@ import platform.Foundation.NSLog
 import platform.Foundation.NSUserDefaults
 import platform.UIKit.UIViewController
 
-private val platformModule = module {
-    single<LocalNotificationService> { IOSLocalNotificationService(get(), get()) }
-    single<ObservableSettings> {
-        NSUserDefaultsSettings(NSUserDefaults.standardUserDefaults)
-    }
-    single<NotificationPlatformConfiguration> {
-        NotificationPlatformConfiguration.Ios(
-            showPushNotification = true,
-            askNotificationPermissionOnStart = false,
-            notificationSoundName = null,
-        )
-    }
-}
+//private val platformModule = module {
+////    single<LocalNotificationService> { IOSLocalNotificationService(get(), get()) }
+//    single<ObservableSettings> {
+//        NSUserDefaultsSettings(NSUserDefaults.standardUserDefaults)
+//    }
+//    single<NotificationPlatformConfiguration> {
+//        NotificationPlatformConfiguration.Ios(
+//            showPushNotification = true,
+//            askNotificationPermissionOnStart = false,
+//            notificationSoundName = null,
+//        )
+//    }
+//}
 
 @Suppress("unused") // Called from Swift
-fun initApp() = initApp(
-    platformLogger = IOSLogger(),
-    platformModule = platformModule,
-    flags = Flags(
-        enableBackOnMainScreens = false,
-        rippleEnabled = false,
-        hideKeyboardOnDrag = true,
-    )
-)
+fun initApp() = initKoinApp()
+//    platformLogger = IOSLogger(),
+//    platformModule = platformModule,
+//    flags = Flags(
+//        enableBackOnMainScreens = false,
+//        rippleEnabled = false,
+//        hideKeyboardOnDrag = true,
+//    )
+//            initApp()
+//)
 
 class IOSLogger : Logger {
     override fun log(tag: String, lazyMessage: () -> String) {

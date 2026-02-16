@@ -2,25 +2,24 @@ package org.jetbrains.kotlinconf.android
 
 import android.app.Application
 import com.jetbrains.kotlinconf.R
-import com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration
-import org.jetbrains.kotlinconf.initApp
-import org.jetbrains.kotlinconf.platformModule
-import org.jetbrains.kotlinconf.utils.AndroidLogger
+import org.jetbrains.kotlinconf.initKoinApp
+import org.koin.android.ext.koin.androidContext
+import org.koin.android.ext.koin.androidLogger
+import org.koin.core.logger.Level
 
 class KotlinConfApplication : Application() {
     override fun onCreate() {
         super.onCreate()
 
-        initApp(
-            platformLogger = AndroidLogger(),
-            platformModule = platformModule(
-                application = this,
-                notificationIconId = R.drawable.kotlinconf_notification_icon,
-                notificationConfig = NotificationPlatformConfiguration.Android(
-                    notificationIconResId = R.drawable.kotlinconf_notification_icon,
-                    showPushNotification = true,
-                ),
-            ),
-        )
+        initKoinApp {
+            properties(
+                mapOf(
+                    "notificationIconResId" to R.drawable.kotlinconf_notification_icon,
+                    "showPushNotification" to true,
+                )
+            )
+            androidLogger(Level.DEBUG)
+            androidContext(this@KotlinConfApplication)
+        }
     }
 }

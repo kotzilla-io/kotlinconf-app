@@ -13,17 +13,9 @@ fun main() {
     initCoil()
 
     val supportsNotifications = window["supportsNotifications"] as? Boolean ?: false
-    initApp(
-        platformLogger = object : Logger {
-            override fun log(tag: String, lazyMessage: () -> String) {
-                console.log(tag, lazyMessage())
-            }
-        },
-        platformModule = platformModule,
-        flags = Flags(
-            supportsNotifications = supportsNotifications
-        ),
-    )
+    initKoinApp {
+        properties(mapOf("supportsNotifications" to supportsNotifications))
+    }
 
     onWasmReady {
         ComposeViewport("ComposeApp") {

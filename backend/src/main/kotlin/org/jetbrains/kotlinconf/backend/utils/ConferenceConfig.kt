@@ -1,7 +1,9 @@
 package org.jetbrains.kotlinconf.backend.utils
 
 import io.ktor.server.config.ApplicationConfig
+import org.koin.core.annotation.Singleton
 
+@Singleton
 class ConferenceConfig(config: ApplicationConfig) {
     val imagesUrl: String = config.property("sessionize.imagesUrl").getString()
     val sessionizeUrl: String = config.property("sessionize.url").getString()

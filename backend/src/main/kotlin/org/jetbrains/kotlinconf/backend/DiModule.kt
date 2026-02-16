@@ -6,21 +6,18 @@ import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.json.Json
-import org.jetbrains.kotlinconf.backend.di.configModule
-import org.jetbrains.kotlinconf.backend.di.repositoryModule
-import org.jetbrains.kotlinconf.backend.di.serviceModule
+import org.jetbrains.kotlinconf.backend.di.KoinApp
 import org.koin.dsl.module
 import org.koin.dsl.onClose
 import org.koin.ktor.ext.getKoin
 import org.koin.ktor.plugin.Koin
+import org.koin.plugin.module.dsl.withConfiguration
 
 fun Application.diModule() {
     install(Koin) {
+        withConfiguration<KoinApp>()
         modules(
-            serviceModule,
-            repositoryModule,
-            configModule,
-            module {
+        module {
                 single<CoroutineScope> { this@diModule }
                 single { createClient() } onClose { it?.close() }
                 single { environment.config }

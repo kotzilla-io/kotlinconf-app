@@ -5,6 +5,7 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.number
 import kotlinx.datetime.toNSTimeZone
 import org.jetbrains.kotlinconf.utils.Logger
+import org.koin.core.annotation.Singleton
 import platform.Foundation.NSCalendar
 import platform.Foundation.NSDateComponents
 import platform.Foundation.NSError
@@ -15,6 +16,7 @@ import platform.UserNotifications.UNNotificationRequest
 import platform.UserNotifications.UNUserNotificationCenter
 import kotlin.coroutines.resume
 
+@Singleton
 class IOSLocalNotificationService(
     private val timeProvider: TimeProvider,
     private val logger: Logger,

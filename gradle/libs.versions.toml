@@ -22,8 +22,9 @@ hikaricp = "7.0.2"
 jib = "3.4.5"
 junit = "4.13.2"
 kmpnotifier = "1.6.0"
-koin = "4.1.1"
-kotlin = "2.2.20"
+koin = "4.2.0-RC1"
+koin-plugin = "0.3.1-DEV"
+kotlin = "2.3.20-Beta1"
 kotlinx-datetime = "0.7.1"
 kotlinxSerializationCore = "1.9.0"
 ktor = "3.3.0"
@@ -62,6 +63,7 @@ hikaricp = { module = "com.zaxxer:HikariCP", version.ref = "hikaricp" }
 junit = { module = "junit:junit", version.ref = "junit" }
 kmpnotifier = { module = "io.github.mirzemehdi:kmpnotifier", version.ref = "kmpnotifier" }
 koin-compose-viewmodel-navigation = { module = "io.insert-koin:koin-compose-viewmodel-navigation", version.ref = "koin" }
+koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "koin" }
 koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
 koin-ktor = { module = "io.insert-koin:koin-ktor", version.ref = "koin" }
 koin-slf4j = { module = "io.insert-koin:koin-logger-slf4j", version.ref = "koin" }
@@ -118,4 +120,5 @@ kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlinParcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+koin = { id = "io.insert-koin.compiler.plugin", version.ref = "koin-plugin" }
 ktor = { id = "io.ktor.plugin", version.ref = "ktor" }

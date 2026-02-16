@@ -13,16 +13,16 @@ import org.jetbrains.kotlinconf.storage.createSettings
 import org.jetbrains.kotlinconf.utils.Logger
 import org.koin.dsl.module
 
-private val platformModule = module {
-    single<ObservableSettings> { createSettings() }
-    single<LocalNotificationService> { EmptyLocalNotificationService() }
-    single<NotificationPlatformConfiguration> {
-        NotificationPlatformConfiguration.Desktop(
-            showPushNotification = false,
-            notificationIconPath = null,
-        )
-    }
-}
+//private val platformModule = module {
+//    single<ObservableSettings> { createSettings() }
+//    single<LocalNotificationService> { EmptyLocalNotificationService() }
+//    single<NotificationPlatformConfiguration> {
+//        NotificationPlatformConfiguration.Desktop(
+//            showPushNotification = false,
+//            notificationIconPath = null,
+//        )
+//    }
+//}
 
 class JvmLogger : Logger {
     override fun log(tag: String, lazyMessage: () -> String) {
@@ -31,7 +31,7 @@ class JvmLogger : Logger {
 }
 
 fun main() {
-    initApp(JvmLogger(), platformModule, Flags(supportsNotifications = false))
+    initKoinApp()//JvmLogger(), platformModule, Flags(supportsNotifications = false))
 
     System.setProperty("apple.awt.application.appearance", "system")
 

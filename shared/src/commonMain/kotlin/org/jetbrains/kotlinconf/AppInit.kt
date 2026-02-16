@@ -10,99 +10,66 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.kotlinconf.navigation.navigateToSession
-import org.jetbrains.kotlinconf.screens.AboutConferenceViewModel
-import org.jetbrains.kotlinconf.screens.LicensesViewModel
-import org.jetbrains.kotlinconf.screens.PrivacyNoticeViewModel
-import org.jetbrains.kotlinconf.screens.ScheduleViewModel
-import org.jetbrains.kotlinconf.screens.SessionViewModel
-import org.jetbrains.kotlinconf.screens.SettingsViewModel
-import org.jetbrains.kotlinconf.screens.SpeakerDetailViewModel
-import org.jetbrains.kotlinconf.screens.SpeakersViewModel
-import org.jetbrains.kotlinconf.screens.StartNotificationsViewModel
 import org.jetbrains.kotlinconf.storage.ApplicationStorage
-import org.jetbrains.kotlinconf.storage.MultiplatformSettingsStorage
 import org.jetbrains.kotlinconf.utils.BufferedDelegatingLogger
 import org.jetbrains.kotlinconf.utils.DebugLogger
 import org.jetbrains.kotlinconf.utils.Logger
 import org.jetbrains.kotlinconf.utils.NoopProdLogger
 import org.jetbrains.kotlinconf.utils.TaggedLogger
 import org.jetbrains.kotlinconf.utils.tagged
-import org.koin.core.Koin
-import org.koin.core.context.startKoin
-import org.koin.core.module.Module
-import org.koin.core.module.dsl.singleOf
-import org.koin.core.module.dsl.viewModelOf
-import org.koin.dsl.module
+import org.koin.core.annotation.ComponentScan
+import org.koin.core.annotation.Configuration
+import org.koin.core.annotation.KoinApplication
+import org.koin.core.annotation.Module
+import org.koin.core.annotation.Named
+import org.koin.core.annotation.Singleton
+import org.koin.dsl.KoinAppDeclaration
+import org.koin.dsl.includes
+import org.koin.plugin.module.dsl.startKoin
 
-fun initApp(
-    platformLogger: Logger,
-    platformModule: Module,
-    flags: Flags = Flags(),
-) {
-    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val koin = initKoin(appScope, platformModule, flags)
-    initLogging(
-        appScope = appScope,
-        platformLogger = platformLogger,
-        bufferedDelegatingLogger = koin.get(),
-        applicationStorage = koin.get(),
-    )
-    initNotifier(
-        configuration = koin.get(),
-        logger = koin.get(),
-    )
+@Module
+expect class PlatformModule
+
+@Module(includes = [PlatformModule::class])
+@ComponentScan
+@Configuration
+class AppModule {
+
+    @Singleton
+    fun appScope() = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    @Singleton
+    fun APIClient(applicationStorage: ApplicationStorage, appLogger: Logger, platformFlags: Flags): APIClient {
+        val flags = applicationStorage.getFlagsBlocking()
+        val endpoint = when {
+            flags != null && (flags != platformFlags) -> URLs.STAGING_URL
+            else -> URLs.PRODUCTION_URL
+        }
+        return APIClient(endpoint, appLogger)
+    }
+
+    @Singleton
+    fun timeProvider(applicationStorage: ApplicationStorage, appLogger: Logger, apiClient : APIClient): TimeProvider {
+        val flags = applicationStorage.getFlagsBlocking()
+        return when {
+            flags != null && flags.useFakeTime -> FakeTimeProvider(appLogger)
+            else -> ServerBasedTimeProvider(apiClient)
+        }
+    }
 }
 
-private fun initKoin(
-    appScope: CoroutineScope,
-    platformModule: Module,
-    platformFlags: Flags,
-): Koin {
-    return startKoin {
-        val appModule = module {
-            single { BufferedDelegatingLogger(get()) }
-            single<Logger> { get<BufferedDelegatingLogger>() }
+@KoinApplication
+class KotlinConfKoinApplication
 
-            single<ApplicationStorage> { MultiplatformSettingsStorage(get(), get()) }
-            single {
-                val flags = get<ApplicationStorage>().getFlagsBlocking()
-                val endpoint = when {
-                    flags != null && (flags != platformFlags) -> URLs.STAGING_URL
-                    else -> URLs.PRODUCTION_URL
-                }
-                APIClient(endpoint, get())
-            }
-            single<TimeProvider> {
-                val flags = get<ApplicationStorage>().getFlagsBlocking()
-                when {
-                    flags != null && flags.useFakeTime -> FakeTimeProvider(get())
-                    else -> ServerBasedTimeProvider(get())
-                }
-            }
-            single { FlagsManager(platformFlags, get(), get()) }
-            single { appScope }
-            singleOf(::ConferenceService)
-        }
-
-        val viewModelModule = module {
-            viewModelOf(::AboutConferenceViewModel)
-            viewModelOf(::LicensesViewModel)
-            viewModelOf(::PrivacyNoticeViewModel)
-            viewModelOf(::ScheduleViewModel)
-            viewModelOf(::SessionViewModel)
-            viewModelOf(::SettingsViewModel)
-            viewModelOf(::SpeakerDetailViewModel)
-            viewModelOf(::SpeakersViewModel)
-            viewModelOf(::StartNotificationsViewModel)
-        }
-
-        // Note that the order of modules here is significant, later
-        // modules can override dependencies from earlier modules
-        modules(platformModule, appModule, viewModelModule)
-    }.koin
+fun initKoinApp(koinAppDeclaration: KoinAppDeclaration? = null) {
+    startKoin<KotlinConfKoinApplication> {
+        includes(koinAppDeclaration)
+    }
 }
 
-private fun initLogging(
+@Named("initLogging")
+@Singleton(createdAtStart = true)
+fun initLogging(
     appScope: CoroutineScope,
     platformLogger: Logger,
     bufferedDelegatingLogger: BufferedDelegatingLogger,
@@ -119,7 +86,9 @@ private fun initLogging(
     }
 }
 
-private fun initNotifier(
+@Named("initNotifier")
+@Singleton(createdAtStart = true)
+fun initNotifier(
     configuration: NotificationPlatformConfiguration,
     logger: Logger,
 ) {

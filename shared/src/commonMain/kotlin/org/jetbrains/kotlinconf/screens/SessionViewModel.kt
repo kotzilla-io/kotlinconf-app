@@ -15,7 +15,9 @@ import org.jetbrains.kotlinconf.SessionCardView
 import org.jetbrains.kotlinconf.SessionId
 import org.jetbrains.kotlinconf.Speaker
 import org.jetbrains.kotlinconf.ui.components.Emotion
+import org.koin.core.annotation.KoinViewModel
 
+@KoinViewModel
 class SessionViewModel(
     private val service: ConferenceService,
     private val sessionId: SessionId,

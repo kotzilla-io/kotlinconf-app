@@ -10,6 +10,7 @@ import org.jetbrains.kotlinconf.ABOUT_CONFERENCE_BLOCKS
 import org.jetbrains.kotlinconf.ConferenceService
 import org.jetbrains.kotlinconf.SessionCardView
 import org.jetbrains.kotlinconf.Speaker
+import org.koin.core.annotation.KoinViewModel
 
 data class AboutConferenceEvent(
     val sessionCard: SessionCardView?,
@@ -21,6 +22,7 @@ data class AboutConferenceEvent(
     val description: String?,
 )
 
+@KoinViewModel
 class AboutConferenceViewModel(
     service: ConferenceService,
 ) : ViewModel() {

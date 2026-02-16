@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.jetbrains.kotlinconf.ConferenceService
+import org.koin.core.annotation.KoinViewModel
 
 sealed class PrivacyNoticeState {
     object Idle : PrivacyNoticeState()
@@ -14,6 +15,7 @@ sealed class PrivacyNoticeState {
     object Done : PrivacyNoticeState()
 }
 
+@KoinViewModel
 class PrivacyNoticeViewModel(
     private val service: ConferenceService,
 ) : ViewModel() {
