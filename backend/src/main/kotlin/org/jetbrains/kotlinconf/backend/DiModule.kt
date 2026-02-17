@@ -7,10 +7,13 @@ import io.ktor.server.application.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.json.Json
 import org.jetbrains.kotlinconf.backend.di.KoinApp
+import org.koin.core.module.dsl.onClose
+import org.koin.core.module.dsl.withOptions
 import org.koin.dsl.module
 import org.koin.dsl.onClose
 import org.koin.ktor.ext.getKoin
 import org.koin.ktor.plugin.Koin
+import org.koin.plugin.module.dsl.create
 import org.koin.plugin.module.dsl.withConfiguration
 
 fun Application.diModule() {
@@ -19,7 +22,9 @@ fun Application.diModule() {
         modules(
         module {
                 single<CoroutineScope> { this@diModule }
-                single { createClient() } onClose { it?.close() }
+                single { create(::createClient) } withOptions {
+                    onClose { it?.close() }
+                }
                 single { environment.config }
             }
         )
